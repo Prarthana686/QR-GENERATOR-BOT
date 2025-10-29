@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spider-Man QR Generator</title>
+  <style>
+    * {
+      box-sizing: border-box; /* ensures consistent width */
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: url("spidey2.jpeg") no-repeat center center fixed;
+      background-size: cover;
+
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      background: rgba(20, 20, 20, 0.95);
+      border-radius: 16px;
+      padding: 25px;
+      width: 100%;
+      max-width: 400px;
+      text-align: center;
+      box-shadow: 0 4px 25px rgba(0, 0, 0, 0.6);
+    }
+
+    h1 {
+      font-size: 1.6rem;
+      margin-bottom: 20px;
+      color: #e60000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+    }
+
+    input {
+      width: 100%; /* full width */
+      display: block; /* aligns properly */
+      padding: 12px;
+      border: 2px solid #333;
+      border-radius: 8px;
+      margin-bottom: 15px;
+      font-size: 1rem;
+      outline: none;
+      background: #111;
+      color: #fff;
+    }
+
+    input:focus {
+      border-color: #e60000;
+    }
+
+    .btn {
+      background: #e60000;
+      color: #fff;
+      border: none;
+      padding: 12px 16px; /* same height as input */
+      margin: 5px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: background 0.3s;
+      min-width: 120px;
+    }
+
+    .btn:hover {
+      background: #b30000;
+    }
+
+    #qrcode {
+      margin: 20px auto;
+      padding: 10px;
+      background: #111;
+      border-radius: 8px;
+      display: none;
+    }
+
+    #downloadBtn {
+      display: none;
+    }
+
+    footer {
+      margin-top: 15px;
+      font-size: 0.9rem;
+      color: #bbb;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>QR Generator</h1>
+    <input type="text" id="textInput" placeholder="Enter text or URL" />
+    <button class="btn" onclick="generateQRCode()">Generate</button>
+    <button class="btn" id="downloadBtn" onclick="downloadQRCode()">Download</button>
+    <div id="qrcode"></div>
+    <footer>With Great Power Comes Great QR Codes</footer>
+  </div>
+
+  <!-- QRCode.js library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script>
+    let qrCode;
+
+    function generateQRCode() {
+      const text = document.getElementById("textInput").value;
+      const qrContainer = document.getElementById("qrcode");
+      qrContainer.innerHTML = ""; 
+      if (!text.trim()) {
+        alert("Please enter text or URL");
+        return;
+      }
+
+      qrCode = new QRCode(qrContainer, {
+        text: text,
+        width: 200,
+        height: 200,
+        colorDark: "#e60000",
+        colorLight: "#111111",
+        correctLevel: QRCode.CorrectLevel.H,
+      });
+
+      qrContainer.style.display = "inline-block";
+      document.getElementById("downloadBtn").style.display = "inline-block";
+    }
+
+    function downloadQRCode() {
+      const qrCanvas = document.querySelector("#qrcode canvas");
+      const qrImage = qrCanvas.toDataURL("image/png");
+      const link = document.createElement("a");
+      link.href = qrImage;
+      link.download = "spiderman-qrcode.png";
+      link.click();
+    }
+  </script>
+</body>
+</html>
